@@ -242,10 +242,18 @@ h3 {
 
 .paper-links { margin-top: 0.12rem; }
 
-.education {
+.sidebar {
   padding-left: 1.75rem;
   border-left: 1px solid var(--rule);
 }
+
+.sidebar section + section {
+  margin-top: 1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+#interests p { color: var(--body); }
 
 .education-list {
   margin: 0;
@@ -299,7 +307,7 @@ h3 {
     padding-top: 1.6rem;
   }
 
-  .education {
+  .sidebar {
     padding: 1.6rem 0 0;
     border-top: 1px solid var(--rule);
     border-left: 0;
@@ -326,9 +334,10 @@ h3 {
   .intro-lead { font-size: 1.15rem; }
 }
 
-@media (max-width: 24rem) {
+@media (max-width: 26rem) {
   .site-header nav {
-    gap: 0 0.72rem;
+    gap: 0 0.6rem;
+    font-size: clamp(0.8rem, 3.8vw, 0.93rem);
     padding-inline: 0;
     border: 0;
     background: var(--paper);
