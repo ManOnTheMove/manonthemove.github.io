@@ -51,7 +51,10 @@
     <div class="page-sections">
       <section id="publications" aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications</h2>
-        <article class="paper" aria-labelledby="frozen-encoder-title">
+        <article class="paper illustrated" aria-labelledby="frozen-encoder-title">
+          <a class="paper-image" href="figures/frozen-encoder.webp" data-panel="Figure 2a" aria-label="Enlarge figure: Head-camera frames paired with words to compare frozen and adapted encoders">
+            <img src="figures/frozen-encoder.webp" width="992" height="604" alt="Head-camera frames paired with words to compare frozen and adapted encoders">
+          </a>
           <p class="eyebrow paper-venue">arXiv preprint · 2026</p>
           <h3 id="frozen-encoder-title"><a href="https://arxiv.org/abs/2612.14144">What Does a Frozen Encoder Cost? A Paired, In-Domain Test of Language Adaptation on Child Head-Camera Video</a></h3>
           <p class="authors"><strong>Yue Yu</strong>, Jingqi Liu, Yun Wang</p>
@@ -60,7 +63,10 @@
             <li><a href="https://arxiv.org/abs/2612.14144" aria-label="Read the frozen encoder preprint">Preprint</a></li>
           </ul>
         </article>
-        <article class="paper" aria-labelledby="master-title">
+        <article class="paper illustrated" aria-labelledby="master-title">
+          <a class="paper-image" href="figures/master.webp" data-panel="Figure 3, last three columns" aria-label="Enlarge figure: Medical segmentation masks from Codex SC and MASTER alongside ground truth">
+            <img src="figures/master.webp" width="720" height="664" alt="Medical segmentation masks from Codex SC and MASTER alongside ground truth">
+          </a>
           <p class="eyebrow paper-venue">arXiv preprint · 2026</p>
           <h3 id="master-title"><a href="https://arxiv.org/abs/2612.02289">MASTER: Medical Annotation Skills Transferred from Expert Recordings</a></h3>
           <p class="authors">Xinliu Zhong, Jialu Liu, Ruiying Liu, <strong>Yue Yu</strong>, Yifei Wang, Nikolay Y. Yordanov, Adam E. Goldman-Yassen, Chuan Huang, Yun Wang</p>
@@ -69,7 +75,10 @@
             <li><a href="https://arxiv.org/abs/2612.02289" aria-label="Read the MASTER preprint">Preprint</a></li>
           </ul>
         </article>
-        <article class="paper" aria-labelledby="geocodebench-title">
+        <article class="paper illustrated" aria-labelledby="geocodebench-title">
+          <a class="paper-image" href="figures/geocodebench.webp" data-panel="Figure 1, lower right" aria-label="Enlarge figure: Overall GeoCodeBench pass rates across eight models">
+            <img src="figures/geocodebench.webp" width="1240" height="440" alt="Overall GeoCodeBench pass rates across eight models">
+          </a>
           <p class="eyebrow paper-venue">CVPR 2026</p>
           <h3 id="geocodebench-title"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_Benchmarking_PhD-Level_Coding_in_3D_Geometric_Computer_Vision_CVPR_2026_paper.html">Benchmarking PhD-Level Coding in 3D Geometric Computer Vision</a></h3>
           <p class="authors">Wenyi Li, Renkai Luo, <strong>Yue Yu</strong>, Huan-ang Gao, Mingju Gao, Li Yuan, Chaoyou Fu, Hao Zhao</p>
@@ -127,5 +136,27 @@
     <p>Yue (Erich) Yu</p>
     <a href="mailto:erich.yu@mail.utoronto.ca">erich.yu@mail.utoronto.ca</a>
   </footer>
+  <dialog id="preview" aria-labelledby="panel-caption">
+    <form method="dialog"><button autofocus>Close</button></form>
+    <img alt="">
+    <p id="panel-caption"></p>
+  </dialog>
+  <script>
+    const preview = document.querySelector('#preview');
+    const image = preview.querySelector('img');
+    document.querySelectorAll('.paper-image').forEach(link => {
+      link.addEventListener('click', event => {
+        if (!preview.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        preview.querySelector('#panel-caption').textContent = link.dataset.panel + ' · ' + image.alt;
+        preview.showModal();
+      });
+    });
+    preview.addEventListener('click', event => {
+      if (event.target === preview) preview.close();
+    });
+  </script>
 </body>
 </html>
